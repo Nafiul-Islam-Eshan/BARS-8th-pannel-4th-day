@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4</title>
+    <style>
+        .card {
+            min-width: 350px;
+            background-color: rgb(7 16 45);
+            background: linear-gradient(to top right, rgb(7 16 45), rgb(58 60 84));
+            background: -webkit-linear-gradient(to top right, rgb(7 16 45), rgb(58 60 84));
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgb(84 90 106);
+        }
+        
+        .space-core {
+            width: 100vw;
+            display: flex;
+            align-content: center;
+            justify-items: center;
+            position: relative;
+            background: radial-gradient(circle at top, #1e2a3a, #080b12 70%);
+            color: #e8f7ff;
+            display: inline-block;
+            box-shadow:
+                0 0 80px rgba(0, 180, 255, 0.22),
+                inset 0 0 40px rgba(255, 255, 255, 0.03);
+        }
+
+        .cosmic-glow {
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(
+                circle,
+                rgba(0, 200, 255, 0.45),
+                rgba(0, 120, 255, 0.15),
+                transparent 65%
+            );
+            filter: blur(40px);
+            animation: breathe 7s ease-in-out infinite;
+        }
+
+        .flow-line {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(0, 255, 255, 0.18),
+                transparent
+            );
+            animation: drift 5.5s linear infinite;
+        }
+
+        .imgContainer {
+            border-radius: 50%;
+            position: relative;
+            font-size: 3.4rem;
+            font-weight: 900;
+            letter-spacing: 0.25rem;
+            text-shadow: 0 0 20px rgba(0, 220, 255, 0.9);
+        }
+
+        .heading {
+            margin-top: 0.35rem;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: 0.3rem;
+            color: #9adfff;
+        }
+
+        .description {
+            margin-top: 0.9rem;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        .old {
+            color: red;
+            text-decoration: line-through;
+            font-size: 1rem;
+        }
+
+        .new{
+            color: green;
+            font-size: 1.5rem;
+        }
+
+
+        @keyframes breathe {
+            0%,
+            100% {
+                opacity: 0.45;
+            }
+            50% {
+                opacity: 0.75;
+            }
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateY(-120%);
+            }
+            100% {
+                transform: translateY(120%);
+            }
+        }
+
+        @keyframes float {
+            from {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0.85;
+                transform: translateY(-6px);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <section id="profile" class="space-core" style="padding: 20px 0;">
+        <div class="cosmic-glow"></div>
+        <div class="flow-line"></div>
+
+        <div class="imgContainer"><img src="./eshan.jpg" alt="" style="width: 150px; height: 180px; border-radius:0 20% 0 20%;"></div>
+        <div class="heading">MD. NAFIUL ISLAM</div>
+
+        <div class="description"><p>Passionate Web Developer.</p></div>
+
+        <!-- Cards -->
+         <div class="card">
+            <h2>Wireless Headphones</h2>
+            <p>Hgh quality sound with noise canellation</p>
+            <p>Old Price: <span class="old">$44</span></p>
+            <p>New Price: <span class="new">$30</span></p>
+         </div>
+
+         <div class="card" style="margin-top: 20px;">
+            <h2>Smart Watch</h2>
+            <p>Track your health and daily activity easily</p>
+            <p>Old Price: <span class="old">$144</span></p>
+            <p>New Price: <span class="new">$100</span></p>
+         </div>
+
+    </section>
+
+</body>
+</html>
